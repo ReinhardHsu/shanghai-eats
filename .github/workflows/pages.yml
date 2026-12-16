@@ -1,5 +1,7 @@
 name: Publish Shanghai Eats
 on:
+  push:
+    branches: [main]
   workflow_dispatch:
 permissions:
   contents: read
@@ -16,13 +18,12 @@ jobs:
       url: ${{ steps.deploy.outputs.page_url }}
     steps:
       - uses: actions/checkout@v6
-      - uses: actions/configure-pages@v5
-        id: pages
       - name: Build and validate localized pages
         env:
-          SITE_URL: ${{ steps.pages.outputs.base_url }}
+          SITE_URL: https://reinhardhsu.github.io/shanghai-eats
         run: |
-          test -n "$SITE_URL"
+          python3 --version
+          echo "Building $SITE_URL"
           python3 build.py
           python3 verify.py
       - uses: actions/upload-pages-artifact@v4
