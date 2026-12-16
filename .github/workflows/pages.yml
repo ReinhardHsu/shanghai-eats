@@ -20,7 +20,7 @@ jobs:
       - uses: actions/checkout@v6
       - name: Build and validate localized pages
         env:
-          SITE_URL: https://reinhardhsu.github.io/shanghai-eats
+          SITE_URL: https://reinhardhsu.com/shanghai-eats
         run: |
           python3 --version
           echo "Building $SITE_URL"
