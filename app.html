@@ -1,0 +1,162 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>上海环球食单 · 从世纪大道出发</title>
+<link rel="stylesheet" href="leaflet.css">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#faf9f3;color:#183d34;font:14px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;height:100dvh;display:flex;flex-direction:column}button,input,select{font:inherit;color:inherit;border:1px solid #dadfd6;border-radius:9px;background:#fff;padding:7px 11px;cursor:pointer}button:hover,select:hover{background:#e9eee6}button:focus-visible{outline:3px solid #d79560}a{color:#106150;text-underline-offset:3px}header{display:flex;align-items:center;gap:20px;background:#143f36;color:#fff9e7;padding:14px 24px}h1{font:700 23px Georgia,serif;margin:0;white-space:nowrap}header small{font:11px Georgia;letter-spacing:2px;display:block;color:#d4c999;margin-top:4px}nav{display:flex;gap:4px}nav button,header>button{background:none;border:0;color:#f7f1dd;white-space:nowrap}nav button.sel,header button:hover{background:#f7f2df;color:#133d32}header>button{margin-left:auto;border:1px solid #ffffff50}#wrap{display:flex;min-height:0;flex:1}aside{width:min(475px,46%);display:flex;flex-direction:column}#tools{padding:15px 18px 10px;border-bottom:1px solid #dddfd4}#filter{display:flex;gap:6px}input{width:0;min-width:35px;flex:1;cursor:text}select{max-width:32%;padding:6px}#stats{font-size:12px;color:#596e63;margin-top:9px}main{overflow:auto;padding:14px;position:relative;scrollbar-width:thin}article{background:white;border:1px solid #e4e5db;margin-bottom:12px;border-radius:14px;padding:15px 16px;cursor:pointer;position:relative;box-shadow:0 2px 4px #19372505}article.on{border-color:#ce5d32;box-shadow:0 0 0 1px #ce5d32}article:hover{border-color:#97a69b}.top{display:flex;align-items:center;gap:8px}.top b{font-size:17px;line-height:1.25;flex:1;overflow-wrap:anywhere}.badge,.pin{display:grid;place-items:center;border-radius:50%;width:30px;height:30px;background:#17604b;color:white;font:600 13px system-ui;flex:none}.badge{width:26px;height:26px}.pin{border:2px solid white;box-shadow:0 2px 4px #0004}.pin.active,.on .badge{background:#bc4924}.pack{display:grid;place-items:center;border-radius:50%;background:#fff9e6;border:2px solid #19604a;box-shadow:0 1px 4px #0003;color:#184438;font:bold 12px system-ui}.pin.off{background:#777}.home{background:#153d36;color:white;font:bold 12px/28px system-ui;border-radius:6px;text-align:center;box-shadow:0 2px 7px #0004;border:1px solid white}.kicker{font-weight:650;color:#a54224;font-size:13px;margin-bottom:8px;letter-spacing:.5px}.star{color:#995317;font-size:21px;line-height:1;padding:3px;border:0}.sub{font-size:13px;color:#61716c;margin:5px 0 8px}.money{display:flex;gap:9px;align-items:center;flex-wrap:wrap;color:#864326;font-size:13px}.money a{font-size:12px}p{margin:7px 0}article p b{margin-right:7px;font-size:12px;color:#216451}.trip{background:#f4f6ed;padding:9px 11px;border-radius:9px;font-size:13px;margin-top:9px}.trip p{margin:3px 0}.alt{padding:0;background:none;border:0;text-decoration:underline;font-weight:600;text-align:left}.links{display:flex;flex-wrap:wrap;gap:12px;align-items:center;font-size:12px;border-top:1px solid #eee;padding-top:10px;margin-top:11px}.links button{padding:4px 8px;margin-left:auto}.links .done{background:#e1efe6}#map{flex:1;background:#e8ede4;isolation:isolate;min-height:0}.leaflet-tile-pane{filter:saturate(.5) sepia(.13)}.leaflet-popup-content{line-height:1.55!important}.leaflet-popup-content a{color:#075949}.leaflet-popup-content button{font-size:12px;padding:3px 9px;margin-top:6px}#maplabel{position:absolute;top:12px;left:12px;z-index:450;background:#fffdf5;padding:8px 13px;border-radius:8px;box-shadow:0 2px 8px #133b3325;font-size:12px;max-width:70%}#maplabel strong{display:block}#overview{position:absolute;right:10px;top:90px;z-index:450;font-size:12px;box-shadow:0 1px 5px #0003}dialog{max-width:min(500px,92vw);max-height:85dvh;overflow:auto;background:#fffdf6;border:0;color:inherit;border-radius:17px;padding:24px;line-height:1.8}dialog::backdrop{background:#10251ebb}h2{margin:0 0 12px;font:700 23px serif}dialog button{float:right}.empty{padding:25px}.muted{font-size:12px;color:#69736d}
+@media(max-width:800px){header{padding:9px 12px;gap:6px;flex-wrap:wrap}h1{font-size:19px}header small{display:none}header>button{font-size:12px;padding:3px 8px}nav{order:3;width:100%;justify-content:space-between}nav button{padding:5px 9px;font-size:13px}#wrap{flex-direction:column-reverse}aside{width:100%;height:65%}#tools{padding:8px 10px}#filter{font-size:12px}#stats{margin-top:4px;font-size:11px}main{padding:9px}article{padding:12px}#maplabel{font-size:11px;top:6px;left:6px;padding:4px 7px}#maplabel span{display:none}.leaflet-control-attribution{font-size:9px!important}.leaflet-popup-content{margin:8px 20px 8px 10px!important}#overview{padding:5px}body.focus aside{height:39%}body.focus #maplabel{display:none}}
+@media print{body,aside,main,#wrap{display:block;width:100%;height:auto;overflow:visible}nav,#tools,header button,#map,.star,.links{display:none}article{break-inside:avoid}header{color:#143f36}header small{color:#143f36}}
+
+.pref{display:flex;align-items:center;gap:6px;margin-top:9px;font-size:13px;cursor:pointer;font-weight:600}.pref input{flex:none;width:16px;height:16px;accent-color:#17604b;margin:0}.pref span{margin-left:auto;font-size:11px;color:#61716c;font-weight:400}
+.photos{display:grid;grid-template-columns:1fr 1fr;gap:5px;border-radius:10px;overflow:hidden;margin:10px 0}
+.pic{position:relative;display:block;aspect-ratio:1.25;background-size:400% 400%;background-color:#f8edd6;overflow:hidden;color:white;cursor:zoom-in}
+.pic img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0;opacity:0;transition:opacity .22s}
+.pic span{position:absolute;left:5px;bottom:5px;background:#14291ec9;padding:2px 6px;border-radius:4px;color:white;font:11px/1.5 system-ui}
+.ride{display:flex;align-items:center;gap:7px;font-size:12px;margin:9px 0}.ride span{margin-right:auto;color:#4a665b}.ride a{padding:5px 9px;background:#e6f0ea;text-decoration:none;border-radius:7px;font-weight:600}
+#viewer{width:min(620px,94vw);padding:15px}#viewer .pic{aspect-ratio:1;cursor:default;margin:10px auto;max-width:58vh}#viewer img{object-fit:contain;background:#f3efe5}#viewer form{display:flex;justify-content:space-between;align-items:center}
+@media(max-width:500px){.pref{margin-top:5px}.photos{margin:6px 0}.pic{aspect-ratio:1.3}.ride{flex-wrap:wrap}.ride a{padding:4px 7px}.pref span{font-size:10px}}
+
+.controls,.morelinks{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.controls{margin-left:auto;gap:6px}.controls a,.controls button,.controls select{font:500 13px/1.4 system-ui;border-radius:7px;text-decoration:none;background:#ffffff0c;border:1px solid #ffffff55;color:#fff;padding:6px 9px;max-width:none}.controls option{background:#fff;color:#183d34}.controls a:hover,.controls button:hover{background:#ffffff25}.morelinks{font-size:12px;margin-top:4px}.morelinks a{text-decoration:none;border-bottom:1px solid #afc6b8}.morelinks #fx{color:#864326;font-size:11px;margin-left:auto}header{gap:12px}#tools{padding-top:10px}.sub div{font-size:12px}.pref span{font-size:11px}.pref{justify-content:flex-start}
+@media(max-width:1040px){header{flex-wrap:wrap;padding:9px 13px;gap:4px}nav{order:3;width:100%;justify-content:space-between}nav button{padding:4px 10px}header small{display:none}}
+@media(max-width:800px){header{padding:8px 10px}.morelinks{gap:8px}#tools{padding:6px 10px}.pref span{display:none}.controls a,.controls select,.controls button{font-size:12px;padding:5px 6px}h1{font-size:17px}.pref{margin:4px 0}#stats{margin:0}.controls{gap:4px}.morelinks a{font-size:11px}.morelinks #fx{font-size:10px}nav button{padding:4px 6px}aside{height:68%}}
+@media(max-width:410px){html[lang=en] h1{font-size:15px}.controls select{padding:5px 2px}nav button{font-size:12px}#filter select{max-width:27%}#filter{gap:3px}#filter>*{padding:6px 4px}}
+@media print{.controls{display:none}}
+
+.switchmap{position:absolute;bottom:20px;left:9px;z-index:450;background:#fffef6e8;border-radius:8px;padding:3px 5px;display:flex;gap:6px;align-items:center;font-size:11px}.switchmap button{padding:2px 6px;font-size:11px}#network{max-width:110px;font-size:12px;padding:4px 5px}.directions{font-size:12px;margin:10px 0;display:flex;gap:9px;flex-wrap:wrap}.directions div{width:100%;display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between}.directions span{padding:4px 6px;background:#e9f0e9;border-radius:6px}.directions button{font-size:12px;padding:4px 8px}html[data-network=global] .abroad{order:1}html[data-network=global] .domestic{order:2}#offlineReady{font-size:11px;color:#64776c}.morelinks{align-items:center}.morelinks a{line-height:1.3}
+@media(max-width:800px){.switchmap{bottom:17px;left:4px}.morelinks{gap:6px}#network{font-size:11px;max-width:82px}#offlineReady{display:none}#tools{padding-bottom:3px}.morelinks #fx{font-size:10px}}
+</style>
+<header><h1>上海环球食单<small>SHANGHAI  /  TABLE FOR THREE</small></h1><nav><button class="sel">家庭路线</button><button>全部探店</button><button>想去</button><button>去过</button></nav><div class="controls">@@CONTROLS@@<button id="info">使用说明</button></div></header>
+<div id="wrap"><aside><div id="tools"><div id="filter"><input id="q" type="search" placeholder="搜国家、店名、菜品" aria-label="搜索"><select id="type" aria-label="类别"><option value="">全部类别</option><option value="各国料理">各国料理</option><option value="中国菜">中国菜</option><option value="甜品咖啡">甜品咖啡</option><option value="历史">历史</option></select><select id="budget" aria-label="三人预算"><option value="">三人预算</option><option value="300">≤ ¥300</option><option value="450">≤ ¥450</option><option value="600">≤ ¥600</option><option value="900">≤ ¥900</option><option value="-1">价格待核</option></select><button id="clear">重置</button></div><label class="pref"><input id="skip" type="checkbox" checked>隐藏上海菜<span>世纪大道出发 · 查驾车与公交</span></label><div id="stats" aria-live="polite"></div><div class="morelinks">@@LINKS@@</div></div><main></main></aside>
+<div id="map"><div id="maplabel"><strong>世纪大道出发 · 三人家庭</strong><span>街区估位 · 点浅色圆圈展开 · 到店请用高德核址</span></div><div class="switchmap"><span id="baseStatus"></span><button id="baseMode"></button></div><button id="overview">全览</button></div></div>
+<dialog><button id="close">关闭</button><h2>这张食单怎么用</h2>
+<p>浅色圆圈表示多家餐厅，点一下展开。12 顿可以任选。优先试尼泊尔、巴基斯坦和巴尔干风味。默认隐藏上海本帮菜，可取消勾选。早餐和下午茶在「全部探店」里切换甜品咖啡。也可以直接搜店名、风味或地址。</p>
+<p><b>预算</b>　参考人均乘三，不预扣儿童优惠，不含交通或额外加点。区间按上限筛选。点来源可核价，个人探店、旧文和平台均价会有差异。未找到同店数据时留空。想去与去过保存在本浏览器，可打印当前筛选结果。</p>
+<p><b>菜单</b>　根据笔记、公开食评及菜系给出的家庭点单建议，部分为可向店家询问的菜品，并非博主逐一推荐或保证在售。遇到酒馆、套餐、自助，请先问能否接待儿童、身高收费和低消。</p>
+<p><b>图片</b>　点击放大。标有实拍的图片链接至公开图源，可能为往期环境或旧菜单。标有示意的插画由 AI 生成，不代表店面和菜品实貌。部分实拍为同品牌参考，分店陈设和出品可能不同。网络图片加载失败时自动显示插画。</p><p><b>打车还是地铁</b>　按世纪大道地铁站到笔记地址在百度地图查驾车和公交。打车时间还需加候车、上车步行及下车步行。有多个结果时请按店名和门牌选为终点，再核对后叫车。本页不会下单。</p><p><b>位置</b>　每个编号对应笔记地址附近的手工估位，可能有偏差。连线仅指示相对方向。路线是到商圈的建议，需另计步行。点击高德查店核实具体分店、营业和交通。<a target="_blank" href="https://www.shhk.gov.cn/xwzx/002008/002008040/20230401/8d62941b-0931-4bb9-bbc7-ee57b09591f2.html">世纪大道换乘信息</a></p>
+<p>整理于 2026-12-13，来自<a href="https://xhslink.com/o/Ah32markbZT" target="_blank">木华的一期一会</a>。去重后83条，2家有闭店报道，选「历史」可看。其余未逐家确认营业。小红书原帖可能需登录或通过作者主页查阅。</p><button onclick="this.parentNode.close();window.print()">打印当前清单</button></dialog>
+<dialog id="viewer"><form method="dialog"><b></b><button>关闭</button></form><div id="big"></div><div id="credit"></div></dialog><script src="leaflet.js"></script><script src="data.js"></script><script>
+const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)],main=$('main'),q=$('#q'),type=$('#type'),budget=$('#budget'),home=[31.23069,121.5229],map=L.map('map',{zoomControl:false,zoomSnap:.25}),group=L.layerGroup().addTo(map)
+let mode=0,chosen=null,visible=[],marks={},line,state={},tiles=false
+try{state=JSON.parse(localStorage.getItem('shfood3')||'{}')}catch{}
+const save=()=>{try{localStorage.setItem('shfood3',JSON.stringify(state))}catch{$('#stats').textContent='本次可打卡，浏览器无法持久保存'}}
+L.control.zoom({position:'topright',zoomInTitle:T('放大','Zoom in'),zoomOutTitle:T('缩小','Zoom out')}).addTo(map)
+const activateMap=localStreets(map)
+L.marker(home,{icon:L.divIcon({className:'home',html:T('世纪大道','Century Ave'),iconSize:[en?90:70,29]}),zIndexOffset:450}).addTo(map).bindPopup('世纪大道站 · 2 / 4 / 6 / 9 号线')
+const skip=$('#skip')
+try{skip.checked=localStorage.getItem('shSkip')!=='no'}catch{}
+skip.onchange=()=>{try{localStorage.setItem('shSkip',skip.checked?'yes':'no')}catch{}draw()}
+const route=(r,m)=>'https://api.map.baidu.com/direction?origin='+encodeURIComponent('上海世纪大道地铁站')+'&destination='+encodeURIComponent('上海市'+r.dest)+'&region=上海&mode='+m+'&output=html&src=webapp.shanghaitable.food'
+sheets.forEach((src,i)=>document.documentElement.style.setProperty('--sheet'+i,'url('+src+')'))
+function photo(r,j,big=false){
+let slot=j?r.food:80+r.room, sheet=Math.floor(slot/16),cell=slot%16
+let box=document.createElement('div');box.className='pic';box.style.backgroundImage='var(--sheet'+sheet+')';box.style.backgroundPosition=({12:6,13:50,15:94,60:6,62:75}[slot]??(cell%4)*100/3)+'% '+Math.floor(cell/4)*100/3+'%'
+let lab=document.createElement('span'),tag=j?'菜品':'环境'
+lab.textContent=tag+' · AI 示意';box.append(lab)
+let item=r.photos[j]
+if(item&&allowPicture(item[0])){let im=new Image();im.alt=r.n+tag;im.referrerPolicy='no-referrer';im.loading=big?'eager':'lazy';im.onload=()=>{if(im.naturalWidth<100||im.naturalHeight<80)return;im.style.opacity=1;lab.textContent=tag+'实拍';box.dataset.real='1'};im.src=item[0];box.prepend(im)}
+if(!big){
+box.tabIndex=0;box.role='button';box.setAttribute('aria-label',r.n+' '+tag+'放大')
+box.onclick=e=>{e.stopPropagation();$('#viewer b').textContent=r.n+' · '+tag;$('#big').replaceChildren(photo(r,j,true));$('#credit').innerHTML=(item?link(item[1],'查看实拍出处 ↗')+'　':'')+link(r.k,'小红书原帖')+'<p class="muted">示意图为 AI 插画，并非现场照片。实拍请以来源页面为准。</p>';$('#viewer').showModal()}
+box.onkeydown=e=>{if(e.key==='Enter')box.click()}
+}
+return box}
+const get=i=>rows[i-1],plan=i=>plans.find(p=>p.id===i),url=r=>'https://uri.amap.com/search?city=上海&keyword='+encodeURIComponent(r.orig.split('（')[0]),link=(u,t)=>'<a target="_blank" rel="noopener" href="'+u+'">'+t+'</a>',ref=r=>r.v?T('人均 ','Per person ')+money(r.v)+'　<b>'+T('三人 ','For three ')+money(r.f)+'</b> '+link(r.u,r.label+' ↗'):'人均待核',favorite=i=>state[i]?.star?'★':'☆'
+const packs=L.layerGroup().addTo(map)
+function pack(){
+ packs.clearLayers()
+ const clusters=[]
+ for(const r of visible){
+ let mark=marks[r.id],pt=map.latLngToLayerPoint(mark.getLatLng())
+ let c=clusters.find(c=>c.pt.distanceTo(pt)<37)
+ if(!c){c={pt,list:[]};clusters.push(c)}
+ c.list.push(mark)
+ }
+ for(let c of clusters){
+ let many=c.list.length>1&&map.getZoom()<17
+ for(let m of c.list){if(many)group.removeLayer(m);else if(!group.hasLayer(m))group.addLayer(m)}
+ if(many){
+ let points=c.list.map(m=>m.getLatLng()),titles=c.list.map(m=>m.options.title)
+ L.marker(points[0],{title:titles.join(' · '),icon:L.divIcon({className:'pack',html:points.length+'家',iconSize:[36,36]})}).on('click',()=>{map.closePopup();map.setView(L.latLngBounds(points).getCenter(),Math.min(17,map.getZoom()+2),{animate:false})}).addTo(packs)
+ }}
+}
+map.on('zoomend',pack)
+function fit(){map.closePopup();if(line)map.removeLayer(line);if(chosen){marks[chosen]?.getElement()?.classList.remove('active');marks[chosen]?.setZIndexOffset(0);$('.on')?.classList.remove('on');chosen=null}
+map.fitBounds([home,...visible.map(r=>[r.y,r.x])],{paddingTopLeft:[43,54],paddingBottomRight:[48,27],maxZoom:14,animate:false});pack()}
+function choose(i){
+let r=get(i),m=marks[i];if(!m)return
+if(chosen){marks[chosen]?.getElement()?.classList.remove('active');marks[chosen]?.setZIndexOffset(0);$('.on')?.classList.remove('on')}
+chosen=i;let el=$('#r'+i);el.classList.add('on');main.scrollTop=el.offsetTop-8
+if(line)map.removeLayer(line);line=L.polyline([home,m.getLatLng()],{weight:2,color:'#bd4f25',dashArray:'5 8',interactive:false}).addTo(map)
+m.setZIndexOffset(950)
+map.closePopup();map.setView(m.getLatLng(),15,{animate:false});if(!group.hasLayer(m))map.setView(m.getLatLng(),17,{animate:false})
+m.getElement()?.classList.add('active');map.panBy([0,-42],{animate:false});m.openPopup()
+}
+function draw(){
+map.closePopup();group.clearLayers();marks={};chosen=null;main.innerHTML=''
+let source=mode===0?plans.map(p=>get(p.id)):rows.filter(r=>mode===1||state[r.id]?.[mode===2?'star':'done'])
+visible=source.filter(r=>(!skip.checked||!r.local)&&(type.value?r.typ===type.value:r.typ!=='历史')&&(!budget.value||(budget.value==='-1'?!r.f:r.f&&+r.f.split('–').pop()<=+budget.value))&&[r.n,r.a,r.c,r.d,r.search,r.id,plan(r.id)?.h,plan(r.id)?.t].join(' ').toLowerCase().includes(q.value.trim().toLowerCase()))
+let known=visible.filter(r=>r.v),sum=known.reduce((s,r)=>s+Number(r.f.split('–').pop()),0)
+$('#stats').textContent=mode===0?visible.length+T(' 顿 · 三人合计 ',visible.length===1?' meal · Three diners ':' meals · Three diners ')+money(sum)+T(' · 不含备选及交通',' · Excludes travel and extras'):visible.length+T(' 家 · ',visible.length===1?' place · ':' places · ')+known.length+T(' 家有参考价 · 点星收藏',' priced · Tap ☆ to save')
+visible.forEach(r=>{
+let i=r.id,p=plan(i),el=document.createElement('article'),history=r.typ==='历史'
+el.id='r'+i;el.tabIndex=0
+el.innerHTML=(mode===0?'<div class="kicker">'+p.h+'</div>':'')+'<div class="top"><span class="badge">'+i+'</span><b>'+r.n+'</b>'+(history?'闭店报道':'<button class="star" aria-label="收藏 '+r.n+'">'+favorite(i)+'</button>')+'</div><div class="sub">'+r.c+' · '+r.a+(en?'<div lang="zh-CN">'+(r.orig!==r.n?r.orig+' · ':'')+r.addr+'</div>':'')+'</div><div class="money">'+(history?'历史记录，请勿前往':ref(r))+'</div><p><b>点单</b>'+inlinePrices(r.d)+'</p>'+(mode===0?'<div class="trip"><p><b>交通</b>'+r.advice+'</p><p><b>地铁</b>'+p.t+'</p><p><b>三人吃</b>'+p.m+'</p><p><b>顺路</b>'+p.w+'</p><button class="alt">顺路备选 · '+get(p.b).n+' ↗</button></div>':'')+'<div class="links">'+link(r.k,'小红书')+(history?'':link(url(r),'高德查店 ↗')+link('https://www.dianping.com/search/keyword/1/0_'+encodeURIComponent(r.orig),'点评搜索'))+(r.extra?link(r.extra,history?'闭店报道':'补充资料'):'')+(history?'':'<button class="visit '+(state[i]?.done?'done':'')+'">'+(state[i]?.done?'✓ 去过了':'标记去过')+'</button>')+'</div>'
+let photos=document.createElement('div');photos.className='photos';photos.append(photo(r,0),photo(r,1));el.querySelector('.sub').after(photos)
+if(!history){
+ const google='https://www.google.com/maps/dir/?api=1&origin='+encodeURIComponent('Century Avenue Station, Shanghai')+'&destination='+encodeURIComponent('上海市'+r.dest)+'&travelmode='
+ const domestic='<span class="domestic">'+link(route(r,'driving'),T('百度驾车','Baidu car'))+' · '+link(route(r,'transit'),T('公交','Transit'))+'</span>'
+ const globalRoutes='<span class="abroad">'+link(google+'driving','Google '+T('驾车','car'))+' · '+link(google+'transit',T('公交','Transit'))+'</span>'
+ const ride=document.createElement('div');ride.className='directions'
+ ride.innerHTML='<div>'+T('世纪大道出发','From Century Ave')+'<button class="copy">'+T('复制中文地址','Copy Chinese address')+'</button></div>'+domestic+globalRoutes
+ ride.querySelector('.copy').onclick=e=>copyAddress(e.target,'上海市'+r.addr+' · '+r.orig)
+ el.querySelector('.links').before(ride)
+}
+main.append(el)
+el.onclick=e=>{if(!e.target.closest('a,button'))choose(i)};el.onkeydown=e=>{if(e.target===el&&e.key==='Enter')choose(i)}
+if(!history){el.querySelector('.star').onclick=e=>{state[i]??={};state[i].star=!state[i].star;save();e.target.textContent=favorite(i);if(mode===2)draw()}
+el.querySelector('.visit').onclick=e=>{state[i]??={};state[i].done=!state[i].done;save();e.target.classList.toggle('done',state[i].done);e.target.textContent=state[i].done?'✓ 去过了':'标记去过';if(mode===3)draw()}}
+if(mode===0)el.querySelector('.alt').onclick=()=>{switchMode(1);choose(p.b)}
+let m=marks[i]=L.marker([r.y,r.x],{title:r.n,icon:L.divIcon({className:'pin'+(history?' off':''),html:i,iconSize:[30,30]})}).addTo(group)
+m.bindPopup('<b>'+r.n+'</b><br>'+(history?'有闭店报道':(r.f?T('三人约 ','Three ≈ ')+money(r.f)+' · ':'')+link(url(r),'高德查店 ↗')),{maxWidth:210,autoPan:true}).on('click',()=>choose(i))
+})
+if(!visible.length)main.innerHTML='<div class="empty">'+(mode===2?'点店名旁的 ☆ 收藏。':mode===3?'吃过后点「标记去过」。':'没有匹配项，可检查「隐藏上海菜」或重置筛选。')+'<p><button id="more">在全部探店中查看</button></p></div>'
+if($('#more'))$('#more').onclick=()=>switchMode(1)
+main.scrollTop=0;fit()
+}
+function switchMode(i){mode=i;all('nav button').forEach((b,j)=>b.classList.toggle('sel',j===i));q.value=budget.value=type.value='';draw()}
+all('nav button').forEach((b,j)=>b.onclick=()=>switchMode(j))
+q.oninput=budget.onchange=draw;type.onchange=()=>{if(type.value==='历史'||(mode===0&&type.value==='甜品咖啡')){mode=1;all('nav button').forEach((b,j)=>b.classList.toggle('sel',j===1))}draw()}
+$('#clear').onclick=()=>switchMode(mode);$('#overview').onclick=fit;$('#info').onclick=()=>$('dialog').showModal();$('#close').onclick=()=>$('dialog').close()
+new ResizeObserver(()=>{map.invalidateSize();if(!chosen)fit()}).observe($('#map'))
+
+function currencyDraw(){
+ for(const opt of budget.options)if(+opt.value>0)opt.textContent='≤ '+money(opt.value)
+ const pos=main.scrollTop,id=chosen
+ draw()
+ if(id&&marks[id])choose(id)
+ main.scrollTop=pos
+}
+window.addEventListener('netchoice',currencyDraw)
+initMoney(currencyDraw)
+const loc=new URL(location.href)
+const deep=Number(loc.searchParams.get('place'))
+if(deep&&get(deep)){
+ mode=1
+ if(get(deep).local)skip.checked=false
+ if(get(deep).typ==='历史')type.value='历史'
+}else{
+ mode=[0,1,2,3].includes(Number(params.get('tab')))?Number(params.get('tab')):0
+ q.value=params.get('q')||''
+ for(const [ctl,key] of [[budget,'budget'],[type,'type']])if(params.has(key)&&[...ctl.options].some(o=>o.value===params.get(key)))ctl.value=params.get(key)
+}
+all('nav button').forEach((b,j)=>b.classList.toggle('sel',j===mode))
+setupNetwork()
+if(deep&&marks[deep])choose(deep)
+langLink.addEventListener('click',()=>{
+ let dest=new URL(langLink.href)
+ for(const k of ['tab','q','type','budget'])dest.searchParams.delete(k)
+ dest.searchParams.delete('place')
+ for(const [key,v] of Object.entries({tab:mode,q:q.value,type:type.value,budget:budget.value}))if(v)dest.searchParams.set(key,v)
+ if(chosen&&mode===1&&!q.value&&!budget.value&&!type.value)dest.searchParams.set('place',chosen)
+ langLink.href=dest.href
+})
+
+</script></html>

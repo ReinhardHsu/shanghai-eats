@@ -1,0 +1,9 @@
+__pycache__/
+site/
+*.zip
+*.csv
+index.html
+上海环球食单.html
+三个人的十二餐.html
+上海餐厅目录.html
+.DS_Store
